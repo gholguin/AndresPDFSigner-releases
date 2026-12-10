@@ -1,0 +1,18 @@
+name: Retirar descargas RC11
+on:
+  push:
+    branches: [codex/withdraw-rc11-linux-20261210]
+permissions:
+  contents: write
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          for asset in andres-pdf-signer_1.0.0.rc11_amd64.deb SHA256SUMS-rc11-ubuntu.txt; do
+            gh release delete-asset v1.0.0-rc11 "$asset" --repo "$REPO" --yes
+          done

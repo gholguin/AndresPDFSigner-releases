@@ -1,0 +1,16 @@
+name: Publish RC12 Linux
+on:
+  push:
+    branches: [codex/publish-rc12-linux-20261210]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS-rc12-ubuntu.txt
+          gh release create v1.0.0-rc12 --prerelease --target "$GITHUB_SHA" --title 'Andres PDF Signer 1.0.0-rc12' --notes 'Ubuntu 26.04.1 amd64, Python del sistema 3.14. Windows 11 x64 pendiente.' andres-pdf-signer_1.0.0.rc12_amd64.deb SHA256SUMS-rc12-ubuntu.txt

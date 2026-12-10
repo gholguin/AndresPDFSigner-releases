@@ -1,0 +1,1 @@
+dc7d643b4afacc4c973f10ebc61bdad0eb84ca2f09b159207ec444ebf2a9648d  andres-pdf-signer_1.0.0.rc12_amd64.deb
